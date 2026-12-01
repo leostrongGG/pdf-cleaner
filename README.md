@@ -31,4 +31,4 @@ Opções úteis:
 - `-o saida.txt`: define o nome do arquivo de saída.
 - `-e outro.env`: usa outro arquivo de substituições.
 - `--sem-paginas`: remove os marcadores `--- Página N ---`.
-- `--ignore-case`: ignora maiúsculas e minúsculas na substituição (por padrão, a busca diferencia maiúsculas de minúsculas).
+- `--case-sensitive`: diferencia maiúsculas de minúsculas na substituição (por padrão, a busca ignora maiúsculas e minúsculas).

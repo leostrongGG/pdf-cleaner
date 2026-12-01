@@ -84,7 +84,7 @@ def limpar_texto(texto: str) -> str:
 def aplicar_substituicoes(
     texto: str,
     substituicoes: list[tuple[str, str]],
-    case_sensitive: bool = True,
+    case_sensitive: bool = False,
 ) -> tuple[str, dict[str, int]]:
     """Substitui termos sensíveis no texto, tolerando quebras de linha/espaços do PDF."""
     contagem: dict[str, int] = {}
@@ -108,7 +108,7 @@ def processar_pdf(
     caminho_env: Path,
     caminho_saida: Path | None = None,
     incluir_paginas: bool = True,
-    case_sensitive: bool = True,
+    case_sensitive: bool = False,
 ) -> Path:
     """Executa extração, limpeza e anonimização de um PDF para TXT."""
     if not caminho_pdf.exists():
@@ -159,9 +159,9 @@ def main() -> None:
         help="Não incluir marcadores '--- Página N ---' no TXT.",
     )
     parser.add_argument(
-        "--ignore-case",
+        "--case-sensitive",
         action="store_true",
-        help="Ignorar diferenças entre maiúsculas e minúsculas nas substituições.",
+        help="Diferenciar maiúsculas e minúsculas nas substituições.",
     )
 
     args = parser.parse_args()
@@ -170,7 +170,7 @@ def main() -> None:
         caminho_env=args.env,
         caminho_saida=args.output,
         incluir_paginas=not args.sem_paginas,
-        case_sensitive=not args.ignore_case,
+        case_sensitive=args.case_sensitive,
     )
 
 
